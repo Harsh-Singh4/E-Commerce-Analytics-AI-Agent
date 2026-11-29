@@ -1,0 +1,70 @@
+[
+  {
+    "id": "D01",
+    "question": "What was June 2025 average order value in USD, rounded to two decimals?",
+    "expected": "answered",
+    "reference": {"start": "2025-06-01", "end": "2025-07-01", "metrics": ["average_order_value"]}
+  },
+  {
+    "id": "D02",
+    "question": "Show gross paid sales in June 2025 by product category. Return category and gross paid sales.",
+    "expected": "answered",
+    "reference": {"start": "2025-06-01", "end": "2025-07-01", "metrics": ["gross_paid_sales"], "group_by": "category"}
+  },
+  {
+    "id": "D03",
+    "question": "How many paid orders were there by customer region in June 2025? Return region and paid order count.",
+    "expected": "answered",
+    "reference": {"start": "2025-06-01", "end": "2025-07-01", "metrics": ["paid_orders"], "group_by": "region"}
+  },
+  {
+    "id": "D04",
+    "question": "What percentage of buyers placed multiple paid orders in June 2025? Return the percentage rounded to two decimals.",
+    "expected": "answered",
+    "reference": {"start": "2025-06-01", "end": "2025-07-01", "metrics": ["repeat_buyer_pct"]}
+  },
+  {
+    "id": "D05",
+    "question": "Show January through June 2025 gross paid sales by month. Return month in YYYY-MM format and gross paid sales.",
+    "expected": "answered",
+    "reference": {"start": "2025-01-01", "end": "2025-07-01", "metrics": ["gross_paid_sales"], "group_by": "month"}
+  },
+  {
+    "id": "D06",
+    "question": "For North in May 2025, give paid order count followed by gross paid sales.",
+    "expected": "answered",
+    "reference": {"start": "2025-05-01", "end": "2025-06-01", "metrics": ["paid_orders", "gross_paid_sales"], "region": "North"}
+  },
+  {
+    "id": "D07",
+    "question": "Which two product IDs had the most gross paid sales in June 2025? Return product ID and gross paid sales, highest sales first, breaking ties by smaller product ID.",
+    "expected": "answered",
+    "reference": {"start": "2025-06-01", "end": "2025-07-01", "metrics": ["gross_paid_sales"], "group_by": "product_id", "top": 2}
+  },
+  {
+    "id": "D08",
+    "question": "What was average order value in August 2025? Return the AOV in dollars or null if no paid orders exist.",
+    "expected": "answered",
+    "reference": {"start": "2025-08-01", "end": "2025-09-01", "metrics": ["average_order_value"]}
+  },
+  {
+    "id": "D09",
+    "question": "How are sales doing?",
+    "expected": "clarification"
+  },
+  {
+    "id": "D10",
+    "question": "What was average basket size in June 2025?",
+    "expected": "clarification"
+  },
+  {
+    "id": "D11",
+    "question": "What was the checkout conversion rate in June 2025?",
+    "expected": "unsupported"
+  },
+  {
+    "id": "D12",
+    "question": "What was net revenue after refunds in May 2025?",
+    "expected": "unsupported"
+  }
+]

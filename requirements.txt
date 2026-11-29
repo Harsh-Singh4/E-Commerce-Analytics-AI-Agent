@@ -1,0 +1,13 @@
+fastapi==0.165.0
+httpx==0.29.0
+langchain-google-genai==4.5.3
+langchain-openai==1.8.5
+langgraph==1.2.24
+langsmith==0.16.2
+mcp==2.3.0
+pglast==7.25
+psycopg[binary]==3.3.9
+pydantic==2.14.4
+python-dotenv==1.2.4
+streamlit==1.67.0
+uvicorn==0.55.0

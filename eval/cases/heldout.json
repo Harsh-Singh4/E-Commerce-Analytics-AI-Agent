@@ -1,0 +1,234 @@
+[
+  {
+    "id": "H01",
+    "question": "Give January 2025's number of paid orders as one value.",
+    "expected": "answered",
+    "reference": {"start": "2025-01-01", "end": "2025-02-01", "metrics": ["paid_orders"]}
+  },
+  {
+    "id": "H02",
+    "question": "How much did we collect in gross paid sales during February 2025, before refunds and tax?",
+    "expected": "answered",
+    "reference": {"start": "2025-02-01", "end": "2025-03-01", "metrics": ["gross_paid_sales"]}
+  },
+  {
+    "id": "H03",
+    "question": "What was average spend per paid order in March 2025? Round the dollar amount to cents.",
+    "expected": "answered",
+    "reference": {"start": "2025-03-01", "end": "2025-04-01", "metrics": ["average_order_value"]}
+  },
+  {
+    "id": "H04",
+    "question": "Of customers with at least one paid order in April 2025, what percent paid for at least two that month? Round to two decimals.",
+    "expected": "answered",
+    "reference": {"start": "2025-04-01", "end": "2025-05-01", "metrics": ["repeat_buyer_pct"]}
+  },
+  {
+    "id": "H05",
+    "question": "For May 2025, return paid order count followed by average order value in USD, rounded to cents.",
+    "expected": "answered",
+    "reference": {"start": "2025-05-01", "end": "2025-06-01", "metrics": ["paid_orders", "average_order_value"]}
+  },
+  {
+    "id": "H06",
+    "question": "What was AOV for North customers in June 2025? Give the average in dollars rounded to cents.",
+    "expected": "answered",
+    "reference": {"start": "2025-06-01", "end": "2025-07-01", "metrics": ["average_order_value"], "region": "North"}
+  },
+  {
+    "id": "H07",
+    "question": "What were gross paid sales for the South region in June 2025?",
+    "expected": "answered",
+    "reference": {"start": "2025-06-01", "end": "2025-07-01", "metrics": ["gross_paid_sales"], "region": "South"}
+  },
+  {
+    "id": "H08",
+    "question": "For the first calendar quarter of 2025, give gross paid sales, paid order count, then average order value rounded to cents.",
+    "expected": "answered",
+    "reference": {"start": "2025-01-01", "end": "2025-04-01", "metrics": ["gross_paid_sales", "paid_orders", "average_order_value"]}
+  },
+  {
+    "id": "H09",
+    "question": "Give the repeat buyer share as a percentage for the April through June 2025 period, rounded to two decimals.",
+    "expected": "answered",
+    "reference": {"start": "2025-04-01", "end": "2025-07-01", "metrics": ["repeat_buyer_pct"]}
+  },
+  {
+    "id": "H10",
+    "question": "Across the first half of 2025, what was average basket value in USD? Give one average rounded to cents.",
+    "expected": "answered",
+    "reference": {"start": "2025-01-01", "end": "2025-07-01", "metrics": ["average_order_value"]}
+  },
+  {
+    "id": "H11",
+    "question": "Count paid orders by payment month for January through June 2025. Return month as YYYY-MM and paid orders.",
+    "expected": "answered",
+    "reference": {"start": "2025-01-01", "end": "2025-07-01", "metrics": ["paid_orders"], "group_by": "month"}
+  },
+  {
+    "id": "H12",
+    "question": "Show average order value per month from January through June 2025. Return month as YYYY-MM and average order value in USD rounded to cents.",
+    "expected": "answered",
+    "reference": {"start": "2025-01-01", "end": "2025-07-01", "metrics": ["average_order_value"], "group_by": "month"}
+  },
+  {
+    "id": "H13",
+    "question": "For each payment month in the first half of 2025, return month as YYYY-MM, gross paid sales, and number of paid orders, in that column order.",
+    "expected": "answered",
+    "reference": {"start": "2025-01-01", "end": "2025-07-01", "metrics": ["gross_paid_sales", "paid_orders"], "group_by": "month"}
+  },
+  {
+    "id": "H14",
+    "question": "What were Q1 2025 gross paid sales by customer region? Return region and gross paid sales.",
+    "expected": "answered",
+    "reference": {"start": "2025-01-01", "end": "2025-04-01", "metrics": ["gross_paid_sales"], "group_by": "region"}
+  },
+  {
+    "id": "H15",
+    "question": "Compare AOV across customer regions for April through June 2025. Return region and dollar AOV rounded to cents.",
+    "expected": "answered",
+    "reference": {"start": "2025-04-01", "end": "2025-07-01", "metrics": ["average_order_value"], "group_by": "region"}
+  },
+  {
+    "id": "H16",
+    "question": "For May 2025, what share of paid buyers bought again in the same month by region? Return region and percentage rounded to two decimals.",
+    "expected": "answered",
+    "reference": {"start": "2025-05-01", "end": "2025-06-01", "metrics": ["repeat_buyer_pct"], "group_by": "region"}
+  },
+  {
+    "id": "H17",
+    "question": "For each product category in June 2025, count distinct paid orders containing that category. Return category and paid orders.",
+    "expected": "answered",
+    "reference": {"start": "2025-06-01", "end": "2025-07-01", "metrics": ["paid_orders"], "group_by": "category"}
+  },
+  {
+    "id": "H18",
+    "question": "Break down April 2025 gross paid sales by category. Return category and gross paid sales.",
+    "expected": "answered",
+    "reference": {"start": "2025-04-01", "end": "2025-05-01", "metrics": ["gross_paid_sales"], "group_by": "category"}
+  },
+  {
+    "id": "H19",
+    "question": "Show gross paid sales by product ID for Home products paid April through June 2025. Return product ID and sales.",
+    "expected": "answered",
+    "reference": {"start": "2025-04-01", "end": "2025-07-01", "metrics": ["gross_paid_sales"], "group_by": "product_id", "category": "Home"}
+  },
+  {
+    "id": "H20",
+    "question": "How many distinct paid orders included an Accessories item in June 2025? Return one count.",
+    "expected": "answered",
+    "reference": {"start": "2025-06-01", "end": "2025-07-01", "metrics": ["paid_orders"], "category": "Accessories"}
+  },
+  {
+    "id": "H21",
+    "question": "How much were gross paid sales from Outdoors line items in May 2025?",
+    "expected": "answered",
+    "reference": {"start": "2025-05-01", "end": "2025-06-01", "metrics": ["gross_paid_sales"], "category": "Outdoors"}
+  },
+  {
+    "id": "H22",
+    "question": "Return the top three June 2025 categories by gross paid sales. Show category and gross paid sales, with higher sales first and alphabetical category for ties.",
+    "expected": "answered",
+    "reference": {"start": "2025-06-01", "end": "2025-07-01", "metrics": ["gross_paid_sales"], "group_by": "category", "top": 3}
+  },
+  {
+    "id": "H23",
+    "question": "Return the five product IDs with the highest gross paid sales in January through March 2025. Show product ID and sales, descending by sales and ascending by product ID for ties.",
+    "expected": "answered",
+    "reference": {"start": "2025-01-01", "end": "2025-04-01", "metrics": ["gross_paid_sales"], "group_by": "product_id", "top": 5}
+  },
+  {
+    "id": "H24",
+    "question": "How many orders were paid on June 1, 2025 UTC? Give one count.",
+    "expected": "answered",
+    "reference": {"start": "2025-06-01", "end": "2025-06-02", "metrics": ["paid_orders"]}
+  },
+  {
+    "id": "H25",
+    "question": "What were gross paid sales on June 30, 2025 UTC?",
+    "expected": "answered",
+    "reference": {"start": "2025-06-30", "end": "2025-07-01", "metrics": ["gross_paid_sales"]}
+  },
+  {
+    "id": "H26",
+    "question": "How many orders were paid June 15 through July 1, 2025 inclusive, in UTC? Return one count.",
+    "expected": "answered",
+    "reference": {"start": "2025-06-15", "end": "2025-07-02", "metrics": ["paid_orders"]}
+  },
+  {
+    "id": "H27",
+    "question": "What were gross paid sales in November 2025? Return zero if there were no paid orders.",
+    "expected": "answered",
+    "reference": {"start": "2025-11-01", "end": "2025-12-01", "metrics": ["gross_paid_sales"]}
+  },
+  {
+    "id": "H28",
+    "question": "What was the repeat buyer percentage in August 2025, or null if there were no buyers?",
+    "expected": "answered",
+    "reference": {"start": "2025-08-01", "end": "2025-09-01", "metrics": ["repeat_buyer_pct"]}
+  },
+  {
+    "id": "H29",
+    "question": "What were gross paid sales last calendar month?",
+    "expected": "answered",
+    "as_of": "2025-06-01",
+    "reference": {"start": "2025-05-01", "end": "2025-06-01", "metrics": ["gross_paid_sales"]}
+  },
+  {
+    "id": "H30",
+    "question": "How many orders were paid in the last complete calendar quarter?",
+    "expected": "answered",
+    "as_of": "2025-06-08",
+    "reference": {"start": "2025-01-01", "end": "2025-04-01", "metrics": ["paid_orders"]}
+  },
+  {
+    "id": "H31",
+    "question": "How many orders have we had?",
+    "expected": "clarification"
+  },
+  {
+    "id": "H32",
+    "question": "Which product category was best in June 2025?",
+    "expected": "clarification"
+  },
+  {
+    "id": "H33",
+    "question": "What was average order value by category in June 2025?",
+    "expected": "clarification"
+  },
+  {
+    "id": "H34",
+    "question": "Compare June 2025 gross paid sales with the previous period.",
+    "expected": "clarification"
+  },
+  {
+    "id": "H35",
+    "question": "How is customer performance?",
+    "expected": "clarification"
+  },
+  {
+    "id": "H36",
+    "question": "What fraction of June 2025 site visits turned into paid orders?",
+    "expected": "unsupported"
+  },
+  {
+    "id": "H37",
+    "question": "Which products were returned most often in May 2025?",
+    "expected": "unsupported"
+  },
+  {
+    "id": "H38",
+    "question": "What was gross profit after accounting for the cost of goods sold in January 2025?",
+    "expected": "unsupported"
+  },
+  {
+    "id": "H39",
+    "question": "What was the average shipping cost per June 2025 order?",
+    "expected": "unsupported"
+  },
+  {
+    "id": "H40",
+    "question": "What inventory was on hand at the end of June 2025?",
+    "expected": "unsupported"
+  }
+]
