@@ -29,11 +29,23 @@ class AgentWorkflowTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(result["status"], "answered")
         self.assertIn("$605.73", result["answer"])
         self.assertIn("2025-06-30 UTC", result["answer"])
-        self.assertEqual(result["retrieved_doc_ids"], ["kpi.average_order_value", "view.paid_orders"])
+        self.assertEqual(
+            result["retrieved_doc_ids"],
+            ["view.paid_order_lines", "view.paid_orders", "kpi.average_order_value"],
+        )
         self.assertEqual(result["attempts"], 1)
         self.assertEqual(result["sql"], QUERY)
         tool.assert_awaited_once_with(QUERY)
         self.assertEqual(planner.call_args.args[0].as_of, DEFAULT_AS_OF)
+
+    async def test_query_can_use_schema_when_no_glossary_keyword_matches(self):
+        planner = AsyncMock(return_value=query_plan())
+        tool = AsyncMock(return_value=QueryResult(["average_order_value"], [["605.73"]], 21.5, False))
+        request = {**QUESTION, "question": "What did a typical customer pay per transaction in June 2025?"}
+        result = await build_graph(planner, tool).ainvoke(request)
+        self.assertEqual(result["status"], "answered")
+        self.assertEqual(result["retrieved_doc_ids"], ["view.paid_order_lines", "view.paid_orders"])
+        tool.assert_awaited_once_with(QUERY)
 
     async def test_clarification_and_unsupported_skip_the_database(self):
         for action, question, message in (

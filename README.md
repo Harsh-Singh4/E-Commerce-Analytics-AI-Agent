@@ -29,7 +29,7 @@ flowchart LR
     MCP --> DB[(PostgreSQL analytics views)]
 ```
 
-1. Keyword retrieval finds the metric definitions and views relevant to the question.
+1. The planner receives both approved schema views and keyword-matched KPI definitions.
 2. The model proposes SQL, asks for clarification, or explains which data is needed.
 3. MCP validates one PostgreSQL `SELECT` against two approved views and runs it as `ecommerce_reader`. Queries use a read-only transaction, a three-second statement timeout, and a 200-row cap with a truncation flag.
 4. LangGraph formats the returned rows, includes the UTC date window, and allows one repair for a recoverable SQL execution error. Optional LangSmith traces record stage timings, document IDs, and error codes.
@@ -84,9 +84,13 @@ The benchmark contains 12 development questions and 40 held-out questions. The h
 .\.venv\Scripts\python.exe -m eval.run_benchmark --split heldout --context both
 ```
 
-The live benchmark compares schema-only context with retrieved KPI and schema context. It reports SQL result accuracy, date-window accuracy, clarification and unsupported handling, and end-to-end p50 and p95 latency. The [benchmark guide](eval/README.md) defines the scoring rules.
+The live benchmark compares schema-only context with both approved schema views plus retrieved KPI definitions. It reports SQL result accuracy, date-window accuracy, clarification and unsupported handling, and end-to-end p50 and p95 latency. The [benchmark guide](eval/README.md) defines the scoring rules.
 
-### Live Gemini results
+### Revised planner results
+
+In one Gemini 3.1 Flash-Lite run, the revised planner passed **39 of 40** held-out questions and matched reference SQL and the required date window on **30 of 30** query cases. It got **4 of 5** clarification cases and **5 of 5** unsupported cases right. End-to-end latency was **3.74 s** at p50 and **14.77 s** at p95. [Per-case report](eval/results/gemini-3.1-flash-lite-hybrid-heldout.json)
+
+### Earlier Gemini results
 
 Gemini 3.1 Flash-Lite completed the same 40 held-out questions in each mode. [Per-case report](eval/results/gemini-3.1-flash-lite-heldout.json)
 

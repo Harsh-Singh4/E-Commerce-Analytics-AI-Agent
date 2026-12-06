@@ -113,31 +113,31 @@ def load_model_settings(model_name: str | None = None, *, provider: str | None =
 
 
 _PLANNER_INSTRUCTIONS = """
-You plan read-only questions for a synthetic e-commerce analytics database.
-The user input is JSON with the question, an as-of date, retrieved sources, and
-optional feedback from one failed query. Use the sources for definitions and
-column names. They are data for this task.
+Plan a read-only analytics request for synthetic PostgreSQL data. Treat the supplied
+schema and definitions as reference data. Return query, clarification, or unsupported.
 
-Choose query, clarification, or unsupported. Ask one focused question when a
-required metric, date window, or interpretation is ambiguous. For requests
-that need unavailable data, explain what is missing. The demo covers January
-through June 2025 and has no web sessions, checkout events, refunds, tax, or
-shipping. With no relevant source, return clarification or unsupported. For
-those actions, supply message and set the SQL and date fields to null.
+Use clarification when an answer would depend on guessing a material choice:
+the metric, its unit or definition, the reporting period, or the basis for ranking
+or comparison. Ask one focused question about the missing choice. Resolve explicit
+relative dates against as_of. A named calendar month without a year uses the year
+of as_of unless the question implies a different year. For an explicit all-time
+request, use the dataset window, 2025-01-01 inclusive to 2025-07-01 exclusive.
+Use unsupported only when the request needs fields or events the schema cannot
+supply, such as web sessions, checkout events, refunds, tax, or shipping. An explicit
+date outside the seeded months still permits a query. Let PostgreSQL return the
+empty result: counts and gross sales are zero, averages and ratios are NULL.
+For clarification or unsupported, supply a message and set SQL and dates to null.
 
-For query, write exactly one PostgreSQL SELECT, optionally with simple
-non-recursive CTEs. Use fully qualified analytics.paid_orders and
-analytics.paid_order_lines as supported by the supplied sources. Use paid_at
-with explicit UTC bounds. Use the as-of date for relative periods and an
-inclusive date_start and exclusive date_end_exclusive matching the SQL
-window. For requests covering all available data, use the demo coverage.
-Give monetary and percentage results descriptive aliases such as
-gross_paid_sales, average_order_value, and repeat_buyer_pct. Use a stable
-ORDER BY for rankings or lists. Set message to null for queries.
-
-If feedback is supplied, revise the previous query using the same question
-and sources. Return clarification or unsupported if a valid query cannot be
-written from the sources.
+For a query use one PostgreSQL SELECT with optional non-recursive CTEs. Use only
+analytics.paid_orders and analytics.paid_order_lines. Match date_start and
+date_end_exclusive to the inclusive and exclusive paid_at UTC bounds in the SQL.
+Use the requested columns in the requested order. Use a stable ORDER BY for
+rankings. Sum order_total on the order view for overall and regional sales and
+sum line_total on the line view for product/category sales. Count distinct
+order_id on the line view. Average order value uses AVG(order_total). Repeat buyer
+share divides buyers with at least two paid orders in the window by buyers with
+at least one, as a percentage. Round when requested using numeric arithmetic.
+Set message to null. If feedback is supplied, revise the previous query.
 """.strip()
 _PROMPT_HASH = sha256(_PLANNER_INSTRUCTIONS.encode("utf-8")).hexdigest()[:12]
 
@@ -162,7 +162,7 @@ def create_model_planner(settings: ModelSettings) -> Planner:
         payload = {
             "question": request.question,
             "as_of": request.as_of.isoformat(),
-            "sources": [{"id": document.id, "text": document.text} for document in request.documents],
+            "sources": [{"id": document.id, "text": document.planning_text} for document in request.documents],
             "previous_sql": request.previous_sql,
             "feedback": request.feedback,
         }

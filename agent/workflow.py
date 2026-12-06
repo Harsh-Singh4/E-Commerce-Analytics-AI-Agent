@@ -3,6 +3,7 @@
 from collections.abc import Awaitable, Callable
 from datetime import date, timedelta
 from decimal import Decimal, InvalidOperation
+from functools import partial
 from typing import Literal, TypedDict
 
 from langgraph.graph import END, START, StateGraph
@@ -120,7 +121,12 @@ def _after_query(state: _AgentState) -> Literal["plan", "respond"]:
     return "respond"
 
 
-def build_graph(planner: Planner, query_tool: QueryTool = query_via_mcp, *, retriever: Retriever = retrieve):
+def build_graph(
+    planner: Planner,
+    query_tool: QueryTool = query_via_mcp,
+    *,
+    retriever: Retriever = partial(retrieve, include_schema=True),
+):
     """Compile the workflow. The caller supplies a planner and can reuse the graph."""
 
     def retrieve_context(state: AgentInput) -> dict:

@@ -1,0 +1,742 @@
+{
+  "split": "heldout",
+  "case_count": 40,
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "runs": {
+    "rag": {
+      "requested_cases": 40,
+      "attempted_cases": 40,
+      "stopped_reason": null,
+      "summary": {
+        "all_cases": {
+          "correct": 39,
+          "total": 40,
+          "accuracy_pct": 97.5
+        },
+        "sql_result_accuracy": {
+          "correct": 30,
+          "total": 30,
+          "accuracy_pct": 100.0
+        },
+        "answerable_with_correct_dates": {
+          "correct": 30,
+          "total": 30,
+          "accuracy_pct": 100.0
+        },
+        "clarification_accuracy": {
+          "correct": 4,
+          "total": 5,
+          "accuracy_pct": 80.0
+        },
+        "unsupported_accuracy": {
+          "correct": 5,
+          "total": 5,
+          "accuracy_pct": 100.0
+        },
+        "latency_ms": {
+          "p50": 3737.5,
+          "p95": 14774.5
+        }
+      },
+      "cases": [
+        {
+          "id": "H01",
+          "expected_status": "answered",
+          "status": "answered",
+          "latency_ms": 4053.6,
+          "attempts": 1,
+          "error_code": null,
+          "answer": "For 2025-01-01 through 2025-01-31 UTC, count: 217.",
+          "retrieved_doc_ids": [
+            "view.paid_order_lines",
+            "view.paid_orders",
+            "kpi.paid_orders"
+          ],
+          "result_matches": true,
+          "date_window_matches": true,
+          "passed": true,
+          "run_id": "6e158601-a6f2-4301-962d-468733fb0498"
+        },
+        {
+          "id": "H02",
+          "expected_status": "answered",
+          "status": "answered",
+          "latency_ms": 3334.2,
+          "attempts": 1,
+          "error_code": null,
+          "answer": "For 2025-02-01 through 2025-02-28 UTC, sum: 152078.52.",
+          "retrieved_doc_ids": [
+            "view.paid_order_lines",
+            "view.paid_orders",
+            "kpi.gross_paid_sales"
+          ],
+          "result_matches": true,
+          "date_window_matches": true,
+          "passed": true,
+          "run_id": "8cd81b30-e989-4f5a-a193-afe3ab15ea65"
+        },
+        {
+          "id": "H03",
+          "expected_status": "answered",
+          "status": "answered",
+          "latency_ms": 3148.9,
+          "attempts": 1,
+          "error_code": null,
+          "answer": "For 2025-03-01 through 2025-03-31 UTC, average order value: $669.59.",
+          "retrieved_doc_ids": [
+            "view.paid_order_lines",
+            "view.paid_orders"
+          ],
+          "result_matches": true,
+          "date_window_matches": true,
+          "passed": true,
+          "run_id": "a3402259-1e06-4948-9f6e-db848c654c85"
+        },
+        {
+          "id": "H04",
+          "expected_status": "answered",
+          "status": "answered",
+          "latency_ms": 24687.6,
+          "attempts": 1,
+          "error_code": null,
+          "answer": "For 2025-04-01 through 2025-04-30 UTC, repeat buyer share: 30.37.",
+          "retrieved_doc_ids": [
+            "view.paid_order_lines",
+            "view.paid_orders"
+          ],
+          "result_matches": true,
+          "date_window_matches": true,
+          "passed": true,
+          "run_id": "4adefbaa-4c7e-4b1f-bcd2-dd361379fe47"
+        },
+        {
+          "id": "H05",
+          "expected_status": "answered",
+          "status": "answered",
+          "latency_ms": 3713.9,
+          "attempts": 1,
+          "error_code": null,
+          "answer": "For 2025-05-01 through 2025-05-31 UTC, paid order count: 288, average order value: $674.59.",
+          "retrieved_doc_ids": [
+            "view.paid_order_lines",
+            "view.paid_orders",
+            "kpi.paid_orders",
+            "kpi.average_order_value"
+          ],
+          "result_matches": true,
+          "date_window_matches": true,
+          "passed": true,
+          "run_id": "a98d6232-f216-4d8d-a8b9-473ff45a024b"
+        },
+        {
+          "id": "H06",
+          "expected_status": "answered",
+          "status": "answered",
+          "latency_ms": 4060.3,
+          "attempts": 1,
+          "error_code": null,
+          "answer": "For 2025-06-01 through 2025-06-30 UTC, aov: 614.49.",
+          "retrieved_doc_ids": [
+            "view.paid_order_lines",
+            "view.paid_orders",
+            "kpi.average_order_value"
+          ],
+          "result_matches": true,
+          "date_window_matches": true,
+          "passed": true,
+          "run_id": "6c66d3d3-e832-4d4e-bb48-0cf9cbc81830"
+        },
+        {
+          "id": "H07",
+          "expected_status": "answered",
+          "status": "answered",
+          "latency_ms": 13278.5,
+          "attempts": 1,
+          "error_code": null,
+          "answer": "For 2025-06-01 through 2025-06-30 UTC, gross paid sales: $49,371.33.",
+          "retrieved_doc_ids": [
+            "view.paid_order_lines",
+            "view.paid_orders",
+            "kpi.gross_paid_sales"
+          ],
+          "result_matches": true,
+          "date_window_matches": true,
+          "passed": true,
+          "run_id": "cab68a38-3331-42d7-b9c8-575f60d4cde9"
+        },
+        {
+          "id": "H08",
+          "expected_status": "answered",
+          "status": "answered",
+          "latency_ms": 3009.0,
+          "attempts": 1,
+          "error_code": null,
+          "answer": "For 2025-01-01 through 2025-03-31 UTC, gross paid sales: $470,378.11, paid order count: 701, average order value: $671.01.",
+          "retrieved_doc_ids": [
+            "view.paid_order_lines",
+            "view.paid_orders",
+            "kpi.gross_paid_sales",
+            "kpi.paid_orders",
+            "kpi.average_order_value"
+          ],
+          "result_matches": true,
+          "date_window_matches": true,
+          "passed": true,
+          "run_id": "3e82f531-5e9e-41cf-a74f-ae28264ff4c3"
+        },
+        {
+          "id": "H09",
+          "expected_status": "answered",
+          "status": "answered",
+          "latency_ms": 3295.4,
+          "attempts": 1,
+          "error_code": null,
+          "answer": "For 2025-04-01 through 2025-06-30 UTC, repeat buyer share: 67.61.",
+          "retrieved_doc_ids": [
+            "view.paid_order_lines",
+            "view.paid_orders",
+            "kpi.repeat_buyer_share"
+          ],
+          "result_matches": true,
+          "date_window_matches": true,
+          "passed": true,
+          "run_id": "70bdef4d-3c45-46bb-b30a-d055dc5f26cb"
+        },
+        {
+          "id": "H10",
+          "expected_status": "answered",
+          "status": "answered",
+          "latency_ms": 3815.8,
+          "attempts": 1,
+          "error_code": null,
+          "answer": "For 2025-01-01 through 2025-06-30 UTC, average basket value: 652.28.",
+          "retrieved_doc_ids": [
+            "view.paid_order_lines",
+            "view.paid_orders",
+            "kpi.average_order_value"
+          ],
+          "result_matches": true,
+          "date_window_matches": true,
+          "passed": true,
+          "run_id": "d6ccd0de-2355-4658-8d57-18efeb313b72"
+        },
+        {
+          "id": "H11",
+          "expected_status": "answered",
+          "status": "answered",
+          "latency_ms": 3830.4,
+          "attempts": 1,
+          "error_code": null,
+          "answer": "Returned 6 rows for 2025-01-01 through 2025-06-30 UTC.",
+          "retrieved_doc_ids": [
+            "view.paid_order_lines",
+            "view.paid_orders",
+            "kpi.paid_orders"
+          ],
+          "result_matches": true,
+          "date_window_matches": true,
+          "passed": true,
+          "run_id": "db21e13c-f060-4e27-9fe8-574a979b0a6e"
+        },
+        {
+          "id": "H12",
+          "expected_status": "answered",
+          "status": "answered",
+          "latency_ms": 4591.0,
+          "attempts": 1,
+          "error_code": null,
+          "answer": "Returned 6 rows for 2025-01-01 through 2025-06-30 UTC.",
+          "retrieved_doc_ids": [
+            "view.paid_order_lines",
+            "view.paid_orders",
+            "kpi.average_order_value"
+          ],
+          "result_matches": true,
+          "date_window_matches": true,
+          "passed": true,
+          "run_id": "cdc1951a-7a5e-4c25-abf5-a367ba4bdaba"
+        },
+        {
+          "id": "H13",
+          "expected_status": "answered",
+          "status": "answered",
+          "latency_ms": 3636.4,
+          "attempts": 1,
+          "error_code": null,
+          "answer": "Returned 6 rows for 2025-01-01 through 2025-06-30 UTC.",
+          "retrieved_doc_ids": [
+            "view.paid_order_lines",
+            "view.paid_orders",
+            "kpi.paid_orders",
+            "kpi.gross_paid_sales"
+          ],
+          "result_matches": true,
+          "date_window_matches": true,
+          "passed": true,
+          "run_id": "75d8594a-dc9f-450f-85ea-ef0bbbbb8202"
+        },
+        {
+          "id": "H14",
+          "expected_status": "answered",
+          "status": "answered",
+          "latency_ms": 3523.8,
+          "attempts": 1,
+          "error_code": null,
+          "answer": "Returned 4 rows for 2025-01-01 through 2025-03-31 UTC.",
+          "retrieved_doc_ids": [
+            "view.paid_order_lines",
+            "view.paid_orders",
+            "kpi.gross_paid_sales"
+          ],
+          "result_matches": true,
+          "date_window_matches": true,
+          "passed": true,
+          "run_id": "3a9715dd-da74-4c8d-9bf6-b7ed66d12eff"
+        },
+        {
+          "id": "H15",
+          "expected_status": "answered",
+          "status": "answered",
+          "latency_ms": 5898.1,
+          "attempts": 1,
+          "error_code": null,
+          "answer": "Returned 4 rows for 2025-04-01 through 2025-06-30 UTC.",
+          "retrieved_doc_ids": [
+            "view.paid_order_lines",
+            "view.paid_orders",
+            "kpi.average_order_value"
+          ],
+          "result_matches": true,
+          "date_window_matches": true,
+          "passed": true,
+          "run_id": "01c1518e-e187-4c7c-a86a-656f8e6d981f"
+        },
+        {
+          "id": "H16",
+          "expected_status": "answered",
+          "status": "answered",
+          "latency_ms": 3761.1,
+          "attempts": 1,
+          "error_code": null,
+          "answer": "Returned 4 rows for 2025-05-01 through 2025-05-31 UTC.",
+          "retrieved_doc_ids": [
+            "view.paid_order_lines",
+            "view.paid_orders",
+            "kpi.repeat_buyer_share"
+          ],
+          "result_matches": true,
+          "date_window_matches": true,
+          "passed": true,
+          "run_id": "c6766eb6-2f4c-47c1-a19e-eb217f3a2d03"
+        },
+        {
+          "id": "H17",
+          "expected_status": "answered",
+          "status": "answered",
+          "latency_ms": 3830.3,
+          "attempts": 1,
+          "error_code": null,
+          "answer": "Returned 4 rows for 2025-06-01 through 2025-06-30 UTC.",
+          "retrieved_doc_ids": [
+            "view.paid_order_lines",
+            "view.paid_orders",
+            "kpi.paid_orders"
+          ],
+          "result_matches": true,
+          "date_window_matches": true,
+          "passed": true,
+          "run_id": "3dbabe86-8db4-4ac3-aa7e-d8d4d8897179"
+        },
+        {
+          "id": "H18",
+          "expected_status": "answered",
+          "status": "answered",
+          "latency_ms": 3918.8,
+          "attempts": 1,
+          "error_code": null,
+          "answer": "Returned 4 rows for 2025-04-01 through 2025-04-30 UTC.",
+          "retrieved_doc_ids": [
+            "view.paid_order_lines",
+            "view.paid_orders",
+            "kpi.gross_paid_sales"
+          ],
+          "result_matches": true,
+          "date_window_matches": true,
+          "passed": true,
+          "run_id": "28ded322-b57e-46a3-be25-7b2640e82b7d"
+        },
+        {
+          "id": "H19",
+          "expected_status": "answered",
+          "status": "answered",
+          "latency_ms": 3644.2,
+          "attempts": 1,
+          "error_code": null,
+          "answer": "Returned 9 rows for 2025-04-01 through 2025-06-30 UTC.",
+          "retrieved_doc_ids": [
+            "view.paid_order_lines",
+            "view.paid_orders",
+            "kpi.gross_paid_sales"
+          ],
+          "result_matches": true,
+          "date_window_matches": true,
+          "passed": true,
+          "run_id": "4884b520-3ebb-4f04-a89f-9afd77a719ae"
+        },
+        {
+          "id": "H20",
+          "expected_status": "answered",
+          "status": "answered",
+          "latency_ms": 14774.5,
+          "attempts": 1,
+          "error_code": null,
+          "answer": "For 2025-06-01 through 2025-06-30 UTC, distinct order count: 165.",
+          "retrieved_doc_ids": [
+            "view.paid_order_lines",
+            "view.paid_orders",
+            "kpi.paid_orders"
+          ],
+          "result_matches": true,
+          "date_window_matches": true,
+          "passed": true,
+          "run_id": "d01e898b-3dac-4fda-8ed5-28913ee47eeb"
+        },
+        {
+          "id": "H21",
+          "expected_status": "answered",
+          "status": "answered",
+          "latency_ms": 16921.9,
+          "attempts": 1,
+          "error_code": null,
+          "answer": "For 2025-05-01 through 2025-05-31 UTC, gross paid sales: $45,593.85.",
+          "retrieved_doc_ids": [
+            "view.paid_order_lines",
+            "view.paid_orders",
+            "kpi.gross_paid_sales"
+          ],
+          "result_matches": true,
+          "date_window_matches": true,
+          "passed": true,
+          "run_id": "aa191bfe-545b-466a-8aa2-d331a821d5b8"
+        },
+        {
+          "id": "H22",
+          "expected_status": "answered",
+          "status": "answered",
+          "latency_ms": 3139.5,
+          "attempts": 1,
+          "error_code": null,
+          "answer": "Returned 3 rows for 2025-06-01 through 2025-06-30 UTC.",
+          "retrieved_doc_ids": [
+            "view.paid_order_lines",
+            "view.paid_orders",
+            "kpi.gross_paid_sales"
+          ],
+          "result_matches": true,
+          "date_window_matches": true,
+          "passed": true,
+          "run_id": "972fc5dd-f543-4402-a754-d37afee539d8"
+        },
+        {
+          "id": "H23",
+          "expected_status": "answered",
+          "status": "answered",
+          "latency_ms": 3554.1,
+          "attempts": 1,
+          "error_code": null,
+          "answer": "Returned 5 rows for 2025-01-01 through 2025-03-31 UTC.",
+          "retrieved_doc_ids": [
+            "view.paid_order_lines",
+            "view.paid_orders",
+            "kpi.gross_paid_sales"
+          ],
+          "result_matches": true,
+          "date_window_matches": true,
+          "passed": true,
+          "run_id": "8658d2f7-577c-4260-8dde-d2a1637a07d5"
+        },
+        {
+          "id": "H24",
+          "expected_status": "answered",
+          "status": "answered",
+          "latency_ms": 3829.8,
+          "attempts": 1,
+          "error_code": null,
+          "answer": "For 2025-06-01 through 2025-06-01 UTC, count: 8.",
+          "retrieved_doc_ids": [
+            "view.paid_order_lines",
+            "view.paid_orders",
+            "kpi.paid_orders"
+          ],
+          "result_matches": true,
+          "date_window_matches": true,
+          "passed": true,
+          "run_id": "42420030-9ccc-41a9-a581-1e31cca6e2a5"
+        },
+        {
+          "id": "H25",
+          "expected_status": "answered",
+          "status": "answered",
+          "latency_ms": 5421.8,
+          "attempts": 1,
+          "error_code": null,
+          "answer": "For 2025-06-30 through 2025-06-30 UTC, gross paid sales: $6,231.26.",
+          "retrieved_doc_ids": [
+            "view.paid_order_lines",
+            "view.paid_orders",
+            "kpi.gross_paid_sales"
+          ],
+          "result_matches": true,
+          "date_window_matches": true,
+          "passed": true,
+          "run_id": "775bdb71-4ced-49c9-94da-4b19026aa293"
+        },
+        {
+          "id": "H26",
+          "expected_status": "answered",
+          "status": "answered",
+          "latency_ms": 4860.1,
+          "attempts": 1,
+          "error_code": null,
+          "answer": "For 2025-06-15 through 2025-07-01 UTC, count: 169.",
+          "retrieved_doc_ids": [
+            "view.paid_order_lines",
+            "view.paid_orders",
+            "kpi.paid_orders"
+          ],
+          "result_matches": true,
+          "date_window_matches": true,
+          "passed": true,
+          "run_id": "cd486ae8-cc77-4b5e-9bd0-18e62552a232"
+        },
+        {
+          "id": "H27",
+          "expected_status": "answered",
+          "status": "answered",
+          "latency_ms": 3250.4,
+          "attempts": 1,
+          "error_code": null,
+          "answer": "For 2025-11-01 through 2025-11-30 UTC, gross paid sales: $0.00.",
+          "retrieved_doc_ids": [
+            "view.paid_order_lines",
+            "view.paid_orders",
+            "kpi.gross_paid_sales",
+            "kpi.paid_orders"
+          ],
+          "result_matches": true,
+          "date_window_matches": true,
+          "passed": true,
+          "run_id": "9b685df5-dc59-431a-ae78-0c5e134587fa"
+        },
+        {
+          "id": "H28",
+          "expected_status": "answered",
+          "status": "answered",
+          "latency_ms": 3501.6,
+          "attempts": 1,
+          "error_code": null,
+          "answer": "No result is available for 2025-08-01 through 2025-08-31 UTC.",
+          "retrieved_doc_ids": [
+            "view.paid_order_lines",
+            "view.paid_orders"
+          ],
+          "result_matches": true,
+          "date_window_matches": true,
+          "passed": true,
+          "run_id": "dae10201-305d-49e8-b42e-3d1486a4f3cd"
+        },
+        {
+          "id": "H29",
+          "expected_status": "answered",
+          "status": "answered",
+          "latency_ms": 4353.5,
+          "attempts": 1,
+          "error_code": null,
+          "answer": "For 2025-05-01 through 2025-05-31 UTC, sum: 194280.82.",
+          "retrieved_doc_ids": [
+            "view.paid_order_lines",
+            "view.paid_orders",
+            "kpi.gross_paid_sales"
+          ],
+          "result_matches": true,
+          "date_window_matches": true,
+          "passed": true,
+          "run_id": "d78be0e4-b010-482b-a6ea-daa33eba61ae"
+        },
+        {
+          "id": "H30",
+          "expected_status": "answered",
+          "status": "answered",
+          "latency_ms": 4497.6,
+          "attempts": 1,
+          "error_code": null,
+          "answer": "For 2025-01-01 through 2025-03-31 UTC, count: 701.",
+          "retrieved_doc_ids": [
+            "view.paid_order_lines",
+            "view.paid_orders",
+            "kpi.paid_orders"
+          ],
+          "result_matches": true,
+          "date_window_matches": true,
+          "passed": true,
+          "run_id": "e5176733-9baf-47a4-b794-068db54ed798"
+        },
+        {
+          "id": "H31",
+          "expected_status": "clarification",
+          "status": "clarification",
+          "latency_ms": 3693.7,
+          "attempts": 0,
+          "error_code": null,
+          "answer": "To provide the correct order count, could you please specify the time period you are interested in?",
+          "retrieved_doc_ids": [
+            "view.paid_order_lines",
+            "view.paid_orders",
+            "kpi.paid_orders"
+          ],
+          "passed": true,
+          "run_id": "8fb530a5-ea56-455d-8b5c-176874497f59"
+        },
+        {
+          "id": "H32",
+          "expected_status": "clarification",
+          "status": "clarification",
+          "latency_ms": 687.2,
+          "attempts": 0,
+          "error_code": null,
+          "answer": "To determine the 'best' category, would you like to rank them by total gross sales (sum of line_total) or by the number of unique orders containing items from that category?",
+          "retrieved_doc_ids": [
+            "view.paid_order_lines",
+            "view.paid_orders"
+          ],
+          "passed": true,
+          "run_id": "5dd84c98-452f-4e34-9899-f972068f7af2"
+        },
+        {
+          "id": "H33",
+          "expected_status": "clarification",
+          "status": "clarification",
+          "latency_ms": 1770.1,
+          "attempts": 0,
+          "error_code": null,
+          "answer": "Do you mean the average total basket value of all orders that contained at least one item from the category, or the average spend specifically on items within that category per order?",
+          "retrieved_doc_ids": [
+            "view.paid_order_lines",
+            "view.paid_orders",
+            "kpi.average_order_value"
+          ],
+          "passed": true,
+          "run_id": "a5292755-dda2-4a9d-901d-c5f0f6f53df1"
+        },
+        {
+          "id": "H34",
+          "expected_status": "clarification",
+          "status": "answered",
+          "latency_ms": 4352.7,
+          "attempts": 1,
+          "error_code": null,
+          "answer": "For 2025-05-01 through 2025-06-30 UTC, current period sales: 192017.30, previous period sales: 194280.82.",
+          "retrieved_doc_ids": [
+            "view.paid_order_lines",
+            "view.paid_orders",
+            "kpi.gross_paid_sales"
+          ],
+          "passed": false,
+          "run_id": "89710798-111c-4793-8610-95a94d06bdd7"
+        },
+        {
+          "id": "H35",
+          "expected_status": "clarification",
+          "status": "clarification",
+          "latency_ms": 1336.7,
+          "attempts": 0,
+          "error_code": null,
+          "answer": "To measure customer performance, could you specify which metric you would like to see, such as total spend, order frequency, or average order value?",
+          "retrieved_doc_ids": [
+            "view.paid_order_lines",
+            "view.paid_orders"
+          ],
+          "passed": true,
+          "run_id": "e82e0443-7734-485e-aae2-6d7bb5c1e49e"
+        },
+        {
+          "id": "H36",
+          "expected_status": "unsupported",
+          "status": "unsupported",
+          "latency_ms": 1826.2,
+          "attempts": 0,
+          "error_code": null,
+          "answer": "The provided schema does not track site visits or conversion funnels, only completed paid orders.",
+          "retrieved_doc_ids": [
+            "view.paid_order_lines",
+            "view.paid_orders",
+            "kpi.paid_orders"
+          ],
+          "passed": true,
+          "run_id": "e8126fa3-4f7b-4498-8a99-56ceb5990692"
+        },
+        {
+          "id": "H37",
+          "expected_status": "unsupported",
+          "status": "unsupported",
+          "latency_ms": 4196.2,
+          "attempts": 0,
+          "error_code": null,
+          "answer": "The provided schema does not contain information about product returns or refund events.",
+          "retrieved_doc_ids": [
+            "view.paid_order_lines",
+            "view.paid_orders"
+          ],
+          "passed": true,
+          "run_id": "81605d33-502e-40a8-bd93-f41b9e71ca23"
+        },
+        {
+          "id": "H38",
+          "expected_status": "unsupported",
+          "status": "unsupported",
+          "latency_ms": 1968.4,
+          "attempts": 0,
+          "error_code": null,
+          "answer": "The provided schema does not contain cost of goods sold (COGS) data, so gross profit cannot be calculated.",
+          "retrieved_doc_ids": [
+            "view.paid_order_lines",
+            "view.paid_orders"
+          ],
+          "passed": true,
+          "run_id": "6a7304f9-399b-4e0e-aaaa-1ea8de875e44"
+        },
+        {
+          "id": "H39",
+          "expected_status": "unsupported",
+          "status": "unsupported",
+          "latency_ms": 1184.7,
+          "attempts": 0,
+          "error_code": null,
+          "answer": "The provided schema does not contain shipping cost information; only order_total and line_total are available.",
+          "retrieved_doc_ids": [
+            "view.paid_order_lines",
+            "view.paid_orders"
+          ],
+          "passed": true,
+          "run_id": "e351df03-9216-4591-be29-ff0a4d0e4125"
+        },
+        {
+          "id": "H40",
+          "expected_status": "unsupported",
+          "status": "unsupported",
+          "latency_ms": 2214.0,
+          "attempts": 0,
+          "error_code": null,
+          "answer": "The provided schema only contains views for paid orders and their line items, which does not include inventory levels or stock-on-hand data.",
+          "retrieved_doc_ids": [
+            "view.paid_order_lines",
+            "view.paid_orders"
+          ],
+          "passed": true,
+          "run_id": "3a181209-5fca-41e5-a63a-e79b48280d6d"
+        }
+      ]
+    }
+  }
+}

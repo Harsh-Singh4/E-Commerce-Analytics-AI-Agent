@@ -55,7 +55,7 @@ class TracingTests(unittest.IsolatedAsyncioTestCase):
         root = runs[0]
         self.assertEqual(root["id"], run_id)
         self.assertEqual(root["extra"]["metadata"]["case_id"], "D01")
-        self.assertEqual(root["outputs"]["document_ids"], ["kpi.average_order_value", "view.paid_orders"])
+        self.assertEqual(root["outputs"]["document_ids"], result["retrieved_doc_ids"])
         self.assertEqual(root["outputs"]["row_count"], 1)
 
         mcp_runs = [run for run in runs if run["name"] == "mcp.query_analytics"]

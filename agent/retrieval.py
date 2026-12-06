@@ -16,6 +16,15 @@ class KnowledgeDocument:
     aliases: tuple[tuple[str, ...], ...]
     views: tuple[str, ...]
 
+    @property
+    def planning_text(self) -> str:
+        heading, _, metadata_and_body = self.text.partition("\n\n")
+        _, _, body = metadata_and_body.partition("\n\n")
+        if not body:
+            return self.text
+        definition = body.partition("```")[0].strip()
+        return f"{heading}\n\n{definition}"
+
 
 def _tokens(text: str) -> tuple[str, ...]:
     return tuple(re.findall(r"[^\W_]+", text.casefold()))
@@ -69,8 +78,8 @@ def _rank_matches(
     return list(ranked)
 
 
-def retrieve(question: str) -> tuple[KnowledgeDocument, ...]:
-    """Return matched definitions paired with the views needed to answer the question."""
+def retrieve(question: str, *, include_schema: bool = False) -> tuple[KnowledgeDocument, ...]:
+    """Find matching definitions and the relevant or complete approved schema."""
     words = _tokens(question)
     if not words:
         return ()
@@ -78,6 +87,9 @@ def retrieve(question: str) -> tuple[KnowledgeDocument, ...]:
     documents = load_documents()
     ranked = _rank_matches(words, documents)
     metrics = [documents[document_id] for document_id in ranked if document_id.startswith("kpi.")]
+    if include_schema:
+        schema = tuple(document for document in documents.values() if document.id.startswith("view."))
+        return (*schema, *metrics)
     if not metrics:
         return tuple(documents[document_id] for document_id in ranked)
 
